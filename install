@@ -23,13 +23,9 @@ trap 'rm -rf $WORKING_DIR' 0
 trap 'exit 1' HUP INT TERM
 cd $WORKING_DIR
 
-curl -sSfLO https://github.com/vemanoel/alexandria/releases/latest/download/alexandria-${ARCH}.tar.gz
-sudo tar -xzf alexandria-${ARCH}.tar.gz
-sudo mkdir -p /opt
-sudo rm -rf /opt/alexandria
-sudo mv alexandria-${ARCH} /opt/alexandria
-
-sudo mkdir -p /usr/local/share/applications
+curl -sSfLO https://github.com/vemanoel/alexandria/releases/latest/download/alexandria-${ARCH}.AppImage
+sudo mkdir -p /usr/local/bin /usr/local/share/applications /usr/local/share/icons
+sudo mv --force alexandria-${ARCH}.AppImage /usr/local/bin/alexandria.AppImage
 cat <<EOF | sudo tee /usr/local/share/applications/alexandria.desktop > /dev/null
 [Desktop Entry]
 Version=1.0
@@ -37,8 +33,8 @@ Type=Application
 Name=Alexandria
 GenericName=Book and Comic Reader
 Comment=Read digital books, comics and documents
-Icon=/opt/alexandria/resources/alexandria.png
-Exec=/opt/alexandria/alexandria %U
+Icon=/usr/local/share/icons/alexandria.png
+Exec=/usr/local/bin/alexandria.AppImage %U
 Terminal=false
 StartupNotify=true
 DBusActivatable=false
@@ -46,6 +42,3 @@ Categories=Office;Viewer;
 Keywords=alexandria;books;comics;manga;pdf;epub;cbr,cbz;reader;
 MimeType=application/pdf;application/epub+zip;application/vnd.comicbook-rar;application/vnd.comicbook+zip;
 EOF
-
-sudo mkdir -p /usr/local/bin
-sudo ln -sfn /opt/alexandria/alexandria /usr/local/bin/alexandria
