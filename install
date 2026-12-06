@@ -26,7 +26,7 @@ cd $WORKING_DIR
 curl -sSfLO https://github.com/vemanoel/project/releases/latest/download/project-${ARCH}.AppImage
 sudo mkdir -p /usr/local/bin /usr/local/share/applications /usr/local/share/icons
 sudo mv --force project-${ARCH}.AppImage /usr/local/bin/project.AppImage
-sudo chmod +x /usr/local/bin/project.AppImage /usr/local/share/icons/project.png
+sudo chmod +x /usr/local/bin/project.AppImage
 /usr/local/bin/project.AppImage --appimage-extract project.png
 sudo mv squashfs-root/project.png /usr/local/share/icons
 cat <<EOF | sudo tee /usr/local/share/applications/project.desktop > /dev/null
