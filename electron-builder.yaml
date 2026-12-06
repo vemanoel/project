@@ -20,3 +20,4 @@ publish:
   provider: github
   owner: vemanoel
   repo: project
+  releaseType: release
