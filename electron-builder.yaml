@@ -6,7 +6,7 @@ directories:
 linux:
   artifactName: ${name}-${arch}.${ext}
   target:
-    - target: tar.gz
+    - target: AppImage
       arch: [x64, arm64]
   extraResources:
     - from: resources/icon.png
