@@ -26,6 +26,7 @@ cd $WORKING_DIR
 curl -sSfLO https://github.com/vemanoel/alexandria/releases/latest/download/alexandria-${ARCH}.AppImage
 sudo mkdir -p /usr/local/bin /usr/local/share/applications /usr/local/share/icons
 sudo mv --force alexandria-${ARCH}.AppImage /usr/local/bin/alexandria.AppImage
+sudo chmod +x /usr/local/bin/alexandria.AppImage
 cat <<EOF | sudo tee /usr/local/share/applications/alexandria.desktop > /dev/null
 [Desktop Entry]
 Version=1.0
