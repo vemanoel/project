@@ -42,5 +42,7 @@ jobs:
           name: v${{ inputs.version }}
           generate_release_notes: true
           files: |
-            dist/project-x64.tar.gz
-            dist/project-arm64.tar.gz
+            dist/project-x64.AppImage
+            dist/project-arm64.AppImage
+            dist/latest-linux.yml
+            dist/latest-linux-arm64.yml
