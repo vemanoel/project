@@ -23,23 +23,25 @@ trap 'rm -rf $WORKING_DIR' 0
 trap 'exit 1' HUP INT TERM
 cd $WORKING_DIR
 
-curl -sSfLO https://github.com/vemanoel/alexandria/releases/latest/download/alexandria-${ARCH}.AppImage
+curl -sSfLO https://github.com/vemanoel/project/releases/latest/download/project-${ARCH}.AppImage
 sudo mkdir -p /usr/local/bin /usr/local/share/applications /usr/local/share/icons
-sudo mv --force alexandria-${ARCH}.AppImage /usr/local/bin/alexandria.AppImage
-sudo chmod +x /usr/local/bin/alexandria.AppImage
-cat <<EOF | sudo tee /usr/local/share/applications/alexandria.desktop > /dev/null
+sudo mv --force project-${ARCH}.AppImage /usr/local/bin/project.AppImage
+sudo chmod +x /usr/local/bin/project.AppImage /usr/local/share/icons/project.png
+/usr/local/bin/project.AppImage --appimage-extract project.png
+sudo mv squashfs-root/project.png /usr/local/share/icons
+cat <<EOF | sudo tee /usr/local/share/applications/project.desktop > /dev/null
 [Desktop Entry]
 Version=1.0
 Type=Application
-Name=Alexandria
+Name=project
 GenericName=Book and Comic Reader
 Comment=Read digital books, comics and documents
-Icon=/usr/local/share/icons/alexandria.png
-Exec=/usr/local/bin/alexandria.AppImage %U
+Icon=/usr/local/share/icons/project.png
+Exec=/usr/local/bin/project.AppImage %U
 Terminal=false
 StartupNotify=true
 DBusActivatable=false
 Categories=Office;Viewer;
-Keywords=alexandria;books;comics;manga;pdf;epub;cbr,cbz;reader;
+Keywords=project;books;comics;manga;pdf;epub;cbr,cbz;reader;
 MimeType=application/pdf;application/epub+zip;application/vnd.comicbook-rar;application/vnd.comicbook+zip;
 EOF
