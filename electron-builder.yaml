@@ -11,6 +11,7 @@ linux:
   extraResources:
     - from: resources/icon.png
       to: project.png
+  compression: store
 files:
   - '!src/*'
   - '!README.md'
