@@ -10,7 +10,7 @@ linux:
       arch: [x64, arm64]
   extraResources:
     - from: resources/icon.png
-      to: alexandria.png
+      to: project.png
   compression: maximum
 files:
   - '!src/*'
