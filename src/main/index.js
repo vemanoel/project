@@ -1,11 +1,11 @@
 import { app, shell, BrowserWindow, ipcMain } from 'electron'
 import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
-import { autoUpdater } from 'electron-updater'
+// import { autoUpdater } from 'electron-updater'
 
-app.whenReady().then(() => {
-  autoUpdater.checkForUpdatesAndNotify()
-})
+// app.whenReady().then(() => {
+//   autoUpdater.checkForUpdatesAndNotify()
+// })
 
 function createWindow() {
   const mainWindow = new BrowserWindow({
