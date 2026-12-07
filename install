@@ -26,9 +26,9 @@ cd $WORKING_DIR
 sudo mkdir -p /usr/local/bin /usr/local/share/applications /usr/local/share/icons
 curl -sSfL -o project.AppImage https://github.com/vemanoel/project/releases/latest/download/project-${ARCH}.AppImage
 sudo chmod +x project.AppImage
-./project.AppImage --appimage-extract project.png
-yes | sudo cp -fL squashfs-root/project.png /usr/local/share/icons
-yes | sudo cp -fL project.AppImage /usr/local/bin
+./project.AppImage --appimage-extract resources/alexandria.png
+sudo mv --force squashfs-root/resources/alexandria.png /usr/local/share/icons
+sudo mv --force project.AppImage /usr/local/bin
 cat <<EOF | sudo tee /usr/local/share/applications/project.desktop > /dev/null
 [Desktop Entry]
 Version=1.0
